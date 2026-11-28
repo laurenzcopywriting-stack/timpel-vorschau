@@ -33,6 +33,48 @@
     });
   }
 
+  /* ---------- Ingrids Foto: beim Darüberfahren wechseln Bilder ihrer Bereiche ----------
+     Maus über dem Foto: die Bilder blenden nacheinander über, ein Klick öffnet den Bereich
+     des gerade sichtbaren Bildes. Über einem Link darunter erscheint sein Bild.
+     Am Telefon blättert ein Tippen weiter; geöffnet wird über die Links. */
+  const wirken = document.querySelector('[data-wirken]');
+  if (wirken) {
+    const buehne = wirken.querySelector('.wirken__buehne');
+    const bilder = [...buehne.querySelectorAll('.wirken__bild')];
+    const jetzt = wirken.querySelector('.wirken__jetzt');
+    const wege = [...wirken.querySelectorAll('[data-wirken-nr]')];
+    let nr = 0;
+    let takt = 0;
+    const zeige = (i) => {
+      nr = i;
+      bilder.forEach((b, k) => b.classList.toggle('is-aktiv', k === i));
+      buehne.href = bilder[i].dataset.ziel || 'leben.html';
+      jetzt.textContent = i ? ` · ${bilder[i].dataset.titel} →` : '';
+      wege.forEach((w) => w.classList.toggle('is-aktiv', Number(w.dataset.wirkenNr) === i));
+    };
+    const halt = () => { clearInterval(takt); takt = 0; };
+    const lauf = () => {
+      if (takt || bilder.length < 2) return;
+      zeige(1);
+      if (!reduce) takt = setInterval(() => zeige(nr + 1 < bilder.length ? nr + 1 : 1), 1700);
+    };
+    buehne.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') lauf(); });
+    buehne.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { halt(); zeige(0); } });
+    buehne.addEventListener('click', (e) => {
+      if (e.pointerType === 'touch' || (e.pointerType === '' && matchMedia('(hover: none)').matches)) {
+        e.preventDefault();
+        zeige(nr + 1 < bilder.length ? nr + 1 : 1);
+      }
+    });
+    wege.forEach((w) => {
+      const n = Number(w.dataset.wirkenNr);
+      w.addEventListener('mouseenter', () => { halt(); zeige(n); });
+      w.addEventListener('focus', () => { halt(); zeige(n); });
+      w.addEventListener('mouseleave', () => zeige(0));
+      w.addEventListener('blur', () => zeige(0));
+    });
+  }
+
   /* ---------- Einblendung: Überschrift, dann Text, dann Bild ---------- */
   const groups = document.querySelectorAll('[data-reveal]');
   groups.forEach((g) => { [...g.children].forEach((c, i) => c.style.setProperty('--i', i)); });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ingrid und Wolfgang Timpel · Weimar</title>
+  <title>Ingrid Timpel · Weimar</title>
   <meta name="description" content="Lebensbericht, Gedichte und Fotografien einer Weimarer Familie, aufgeschrieben von Ingrid Timpel. Dazu Leben und Schriften des Archäologen Wolfgang Timpel (1935–2024).">
   <meta name="theme-color" content="#EFE6D8">
   <meta name="robots" content="noindex, nofollow">
@@ -34,7 +34,7 @@
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="site-head">
-    <a class="wordmark" translate="no" href="index.html" aria-label="Ingrid und Wolfgang Timpel, zur Startseite">Ingrid &amp; Wolfgang Timpel</a>
+    <a class="wordmark" translate="no" href="index.html" aria-label="Ingrid Timpel, zur Startseite">Ingrid Timpel</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
     <nav class="site-nav" id="hauptmenue" aria-label="Hauptmenü">
       <ul>
@@ -56,7 +56,7 @@
       </figure>
 
       <div class="hero__text" data-drift="-0.06">
-        <h1 id="titel">Ingrid und Wolfgang Timpel</h1>
+        <h1 id="titel" class="visually-hidden">Ingrid Timpel</h1>
         <svg class="zier" aria-hidden="true" focusable="false"><use href="#zier"></use></svg>
         <p>Lebensbericht, Gedichte und Fotografien einer Weimarer Familie, aufgeschrieben von Ingrid Timpel.</p>
         <a class="more" href="leben.html">Den Lebensbericht lesen</a>
@@ -71,9 +71,21 @@
         <figcaption>Rose aus Redoutés „Les Roses“, 1817.</figcaption>
       </figure>
 
-      <figure class="print print--wide hero__wide" data-drift="0.09">
-        <div class="frame"><img src="img/uploads/img-6493.jpg" width="2000" height="1500" fetchpriority="high" alt="Ingrid Timpel, lächelnd, mit Stirnband, roter Weste und Halskette"></div>
-        <figcaption>Ingrid Timpel</figcaption>
+      <figure class="print print--wide hero__wide wirken" data-drift="0.09" data-wirken>
+        <a class="frame wirken__buehne" href="leben.html" tabindex="-1" aria-hidden="true">
+          <img class="wirken__bild is-aktiv" src="img/uploads/img-6493.jpg" width="2000" height="1500" fetchpriority="high" alt="" data-ziel="leben.html">
+          <img class="wirken__bild" src="img/uploads/img-1540.jpg" width="1500" height="2000" loading="lazy" alt="" data-ziel="leben.html#bericht" data-titel="Lebensbericht">
+          <img class="wirken__bild" src="img/uploads/img-1539.jpg" width="2000" height="1500" loading="lazy" alt="" data-ziel="texte.html#gedichte" data-titel="Gedichte">
+          <img class="wirken__bild" src="img/uploads/zeichnung-img-5993.jpg" width="1362" height="1800" loading="lazy" alt="" data-ziel="galerie.html#zeichnungen" data-titel="Zeichnungen">
+          <img class="wirken__bild" src="img/uploads/img-1475.jpg" width="2000" height="1500" loading="lazy" alt="" data-ziel="galerie.html" data-titel="Fotoalben">
+        </a>
+        <figcaption><span class="visually-hidden">Ingrid Timpel, lächelnd, mit Stirnband, roter Weste und Halskette. </span>Ingrid Timpel<span class="wirken__jetzt" aria-hidden="true"></span></figcaption>
+        <ul class="wirken__wege" aria-label="Ingrids Bereiche">
+          <li><a href="leben.html#bericht" data-wirken-nr="1">Lebensbericht</a></li>
+          <li><a href="texte.html#gedichte" data-wirken-nr="2">Gedichte</a></li>
+          <li><a href="galerie.html#zeichnungen" data-wirken-nr="3">Zeichnungen</a></li>
+          <li><a href="galerie.html" data-wirken-nr="4">Fotoalben</a></li>
+        </ul>
       </figure>
     </section>
 
@@ -182,7 +194,7 @@
         <figure class="room room--wide room--sage r5" data-reveal>
           <a href="wolfgang.html">
             <div class="room__plate"><img src="img/salbei-koehler.webp" width="800" height="1142" loading="lazy" alt="Echter Salbei, Tafel aus Köhlers Medizinal-Pflanzen, 1887"></div>
-            <figcaption class="room__label"><strong>Wolfgang Timpel</strong> <span>Leben</span></figcaption>
+            <figcaption class="room__label"><strong>Wolfgang Timpel</strong> <span>Lebenslauf</span></figcaption>
           </a>
         </figure>
         <figure class="room r6" data-reveal>
@@ -192,15 +204,15 @@
           </a>
         </figure>
         <figure class="room room--sage r7" data-reveal>
-          <a href="wolfgang.html#literatur">
+          <a href="wolfgang.html#literaturverzeichnis">
             <div class="room__plate"><img src="img/salbei-blackwell.webp" width="800" height="1450" loading="lazy" alt="Blühende Pflanze mit lila Blütenähren, handkolorierte Tafel aus A Curious Herbal, 1737"></div>
-            <figcaption class="room__label"><strong>Literatur</strong> <span>Wolfgang</span></figcaption>
+            <figcaption class="room__label"><strong>Literaturverzeichnis</strong> <span>Wolfgang</span></figcaption>
           </a>
         </figure>
         <figure class="room room--wide room--sage r8" data-reveal>
-          <a href="wolfgang.html#autobiographie">
+          <a href="wolfgang.html#fotograf">
             <div class="room__plate"><img src="img/krug.webp" width="900" height="1125" loading="lazy" alt="Schlanker Krug aus grauem Steinzeug, 14. Jahrhundert"></div>
-            <figcaption class="room__label"><strong>Autobiographie</strong> <span>Wolfgang</span></figcaption>
+            <figcaption class="room__label"><strong>Als Fotograf</strong> <span>Wolfgang</span></figcaption>
           </a>
         </figure>
       </div>
@@ -216,7 +228,7 @@
         <div class="stack-lower w84" data-reveal>
           <div class="album-wall__head">
             <h2 id="alben">Aus den Fotoalben</h2>
-            <p>Kindheit und Jugend, die Kriegszeit, gemeinsame Jahre, Restaurierung und Museum und Ingrids Zeichnungen.</p>
+            <p>Kindheit und Jugend, die Kriegszeit, gemeinsame Jahre und Ingrids Zeichnungen, in bis zu zwölf Alben.</p>
           </div>
           <figure class="r-5x4 pos-oben">
             <div class="frame"><img src="img/uploads/p1000556.jpg" width="2000" height="1500" loading="lazy" alt="Ingrid und Wolfgang Timpel lächelnd am Meer"></div>

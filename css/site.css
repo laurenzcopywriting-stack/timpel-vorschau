@@ -744,3 +744,47 @@ mark.offen { background: #F5E6A8; color: var(--ink); padding: 0 .2em; }
 }
 .pos-oben img { object-position: 50% 12%; }
 .hero__wide img { object-position: 40% 30%; }
+
+/* ---------- Ingrids Foto: Bilder ihrer Bereiche blenden über ---------- */
+.wirken__buehne { position: relative; display: block; cursor: pointer; }
+.wirken__bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+.wirken__bild:first-child { position: relative; object-position: 40% 30%; }
+.wirken__bild.is-aktiv { opacity: 1; }
+.wirken__jetzt { color: var(--rose-deep); }
+.wirken__wege { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 10px 0 0; padding: 0; }
+.wirken__wege a { display: inline-block; padding-block: 6px; font-size: var(--step-small); text-decoration-color: var(--rose-deep); }
+.wirken__wege a.is-aktiv { color: var(--rose-deep); }
+@media (max-width: 900px) { .wirken__wege { padding-inline: var(--margin); } }
+@media (prefers-reduced-motion: reduce) { .wirken__bild { transition: none; } }
+
+/* Rubriken der Gedichte und Gedankenspiele */
+.rubriken { margin-top: 40px; }
+.rubriken ul { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; columns: 3 14em; column-gap: var(--gutter); }
+.rubriken li { padding-block: 6px; break-inside: avoid; }
+.rubriken a { font-weight: 500; text-decoration-color: var(--rose-deep); }
+.rubriken span { color: var(--ink-soft); }
+.rubriken small { font-size: var(--step-small); }
+.rubrik { margin-top: clamp(90px, 10vw, 150px); scroll-margin-top: 90px; }
+.rubrik__titel { font-size: var(--step-head); }
+.poem h4 { font-size: var(--step-lead); margin-bottom: 26px; }
+.poem__plate--eigen .frame { padding: 0; }
+.subnav__leer { display: inline-block; padding-block: 8px; color: var(--ink-soft); }
+.subnav__leer small { font-size: var(--step-small); }
+
+/* Aufklappbare Listen, Bilder in Kapiteln */
+.klapp + .klapp { margin-top: 40px; }
+.klapp summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 12px; }
+.klapp summary::-webkit-details-marker { display: none; }
+.klapp summary::after { content: "einklappen"; font-size: var(--step-small); color: var(--rose-deep); text-decoration: underline; }
+.klapp:not([open]) summary::after { content: "aufklappen"; }
+.klapp summary h3 { margin: 0; }
+/* Fotos in Kapiteln und Rubriken: ruhiges Zweierraster in der Textspalte */
+.album--kapitel { padding-block: 32px 0; }
+.album--kapitel .album__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; margin-top: 0; }
+.album--kapitel .album__grid > .shot { grid-column: auto; margin-top: 0; width: auto; align-self: start; }
+.album--kapitel .album__grid > .shot:nth-child(3n) { grid-column: 1 / -1; }
+.fotograf + .fotograf { margin-top: 90px; }
+/* Lange deutsche Wörter in Überschriften trennen statt überlaufen */
+h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+.room__label { flex-wrap: wrap; }
+.room__label strong { min-width: 0; hyphens: auto; -webkit-hyphens: auto; }
