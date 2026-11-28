@@ -813,3 +813,11 @@ h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4
 .ranke__stiel { stroke: #5F6E52; stroke-width: 1.6; }
 .ranke__blatt { stroke: #6E7C5F; stroke-width: 1.1; }
 .ranke__rose { stroke: var(--rose-deep); stroke-width: 1.2; }
+/* Seite „Leben“: der Name schreibt sich beim Öffnen der Seite */
+.js .handschrift--titel path {
+  stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0;
+  animation: feder .6s cubic-bezier(.45, .05, .35, 1) forwards;
+  animation-delay: calc(.35s + var(--n) * .12s);
+}
+@media (prefers-reduced-motion: reduce) { .js .handschrift--titel path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; } }
+.page-hero .name-hand { padding-bottom: 28px; }
