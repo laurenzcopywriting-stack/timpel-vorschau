@@ -49,29 +49,9 @@
   </header>
 
   <main id="inhalt">
-    <!-- Drei Abzüge an einer Leiste: Neubrandenburg, das Puzzle, Weimar -->
+    <!-- Oben nur Ingrid: ihr Foto groß, der Text daneben -->
     <section class="hero grid" aria-labelledby="titel">
-      <figure class="print print--square hero__square" data-drift="0.05">
-        <div class="frame"><img src="img/englische-rose.webp" width="1200" height="843" alt="Rosa Englische Rose ‚Gertrude Jekyll‘ vor einer Backsteinmauer"></div>
-      </figure>
-
-      <div class="hero__text" data-drift="-0.06">
-        <h1 id="titel" class="visually-hidden">Ingrid Timpel</h1>
-        <svg class="zier" aria-hidden="true" focusable="false"><use href="#zier"></use></svg>
-        <p>Lebensbericht, Gedichte und Fotografien einer Weimarer Familie, aufgeschrieben von Ingrid Timpel.</p>
-        <a class="more" href="leben.html">Den Lebensbericht lesen</a>
-      </div>
-
-      <figure class="puzzle hero__tall" data-puzzle data-cols="5" data-rows="6">
-        <div class="puzzle__stage">
-          <div class="puzzle__tilt">
-            <img src="img/puzzle-rose.webp" width="1200" height="1601" fetchpriority="high" alt="Zweig einer blassrosa Wildrose mit zwei offenen Blüten, Kupferstich aus Redoutés „Les Roses“, 1817">
-          </div>
-        </div>
-        <figcaption>Rose aus Redoutés „Les Roses“, 1817.</figcaption>
-      </figure>
-
-      <figure class="print print--wide hero__wide wirken" data-drift="0.09" data-wirken>
+      <figure class="print print--wide hero__foto wirken" data-drift="0.05" data-wirken>
         <a class="frame wirken__buehne" href="leben.html" tabindex="-1" aria-hidden="true">
           <img class="wirken__bild is-aktiv" src="img/uploads/img-6493.jpg" width="2000" height="1500" fetchpriority="high" alt="" data-ziel="leben.html">
           <img class="wirken__bild" src="img/uploads/img-1540.jpg" width="1500" height="2000" loading="lazy" alt="" data-ziel="leben.html#bericht" data-titel="Lebensbericht">
@@ -87,6 +67,12 @@
           <li><a href="galerie.html" data-wirken-nr="4">Fotoalben</a></li>
         </ul>
       </figure>
+      <div class="hero__text" data-drift="-0.04">
+        <h1 id="titel" class="visually-hidden">Ingrid Timpel</h1>
+        <svg class="zier" aria-hidden="true" focusable="false"><use href="#zier"></use></svg>
+        <p>Lebensbericht, Gedichte und Fotografien einer Weimarer Familie, aufgeschrieben von Ingrid Timpel.</p>
+        <a class="more" href="leben.html">Den Lebensbericht lesen</a>
+      </div>
     </section>
 
     <!-- Überschrift über dem Panorama -->
@@ -96,12 +82,27 @@
       </div>
       <div class="intro__notes" data-reveal>
         <p>Ingrid Timpel schreibt seit vielen Jahren auf, was sie erlebt: Tag für Tag, in Versen und in einem Bericht über ihr Leben.</p>
-        <p>Wolfgang Timpel war Restaurator und Archäologe in Weimar. Er setzte zusammen, was in Scherben aus der Erde kam.</p>
       </div>
       <figure class="panorama">
         <div class="frame" data-shutter><img src="img/plan-ilm.webp" width="2400" height="1028" loading="lazy" alt="Ausschnitt aus dem Stadtplan von Weimar, 1784: die Ilm schlängelt sich durch Wiesen und Gärten am Rand der Stadt"></div>
         <figcaption>Weimar im Stadtplan von Franz Ludwig Güssefeld, 1784. Unten windet sich die Ilm durch Wiesen und Gärten, aus denen der Park an der Ilm wurde.</figcaption>
       </figure>
+    </section>
+
+    <!-- Das Puzzle als Pause: Scherben und Notizen -->
+    <section class="scherben grid" aria-labelledby="scherben-titel">
+      <figure class="puzzle scherben__puzzle" data-puzzle data-cols="5" data-rows="6">
+        <div class="puzzle__stage">
+          <div class="puzzle__tilt">
+            <img src="img/puzzle-rose.webp" width="1200" height="1601" loading="lazy" alt="Zweig einer blassrosa Wildrose mit zwei offenen Blüten, Kupferstich aus Redoutés „Les Roses“, 1817">
+          </div>
+        </div>
+        <figcaption>Rose aus Redoutés „Les Roses“, 1817.</figcaption>
+      </figure>
+      <div class="scherben__text" data-reveal>
+        <h2 id="scherben-titel">Aus Teilen ein Ganzes</h2>
+        <p>Wolfgang Timpel war Restaurator und Archäologe in Weimar. Er setzte zusammen, was in Scherben aus der Erde kam. Ingrid Timpel setzt ihr Leben aus Notizen zusammen, Tag für Tag.</p>
+      </div>
     </section>
 
     <!-- Ingrid: breites Bild, Farbkachel, Fakten -->
