@@ -93,6 +93,12 @@
   const drifts = [...document.querySelectorAll('[data-drift]')];
   const shutters = [...document.querySelectorAll('[data-shutter]')];
   const zooms = [...document.querySelectorAll('[data-zoom]')];
+  // Der Name schreibt sich, während man zu ihm scrollt: Buchstabe für Buchstabe, dann füllt sich die Tinte
+  const schriften = [...document.querySelectorAll('svg[data-schreiben]')].map((svg) => {
+    const pfade = [...svg.querySelectorAll('path')];
+    pfade.forEach((p) => { p.style.strokeDasharray = '1'; });
+    return { svg, pfade };
+  });
   const checked = new Set();
   // Ein Element mit eigener Transform bekommt keine zweite: melden statt überschreiben.
   [...drifts, ...shutters.map((s) => s.querySelector('img')), ...zooms.map((z) => z.querySelector('img'))].forEach((el) => {
@@ -123,6 +129,17 @@
       fr.style.clipPath = `inset(${((1 - e) * 100).toFixed(2)}% 0 0 0)`;
       const img = fr.querySelector('img');
       if (img) img.style.transform = `scale(${(1.12 - 0.12 * e).toFixed(4)})`;
+    });
+    schriften.forEach(({ svg, pfade }) => {
+      const r = svg.getBoundingClientRect();
+      // 0, wenn der Name unten ins Bild kommt; 1, wenn er bei 40 % der Höhe steht
+      const p = clamp((h - r.top) / (h * 0.6), 0, 1);
+      const n = pfade.length;
+      pfade.forEach((pf, i) => {
+        const t = clamp(p * (n + 2) - i * 1.0, 0, 2) / 2; // jeder Buchstabe braucht zwei Schritte
+        pf.style.strokeDashoffset = (1 - clamp(t * 1.4, 0, 1)).toFixed(3);
+        pf.style.fillOpacity = clamp((t - 0.55) / 0.45, 0, 1).toFixed(3);
+      });
     });
     zooms.forEach((z) => {
       const r = z.getBoundingClientRect();
